@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ثبت درخواست IT و HSE</title>
+  <style>
+    :root {
+      --bg: #f3f2f1;
+      --card: #ffffff;
+      --text: #201f1e;
+      --muted: #605e5c;
+      --accent: #0B5CAB;
+      --accent-hover: #094a8a;
+      --on-accent: #ffffff;
+      --border: #e1dfdd;
+      --shadow: 0 8px 24px rgba(16, 22, 38, 0.08);
+      --focus: #0B5CAB;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1b1a19;
+        --card: #292827;
+        --text: #f3f2f1;
+        --muted: #c8c6c4;
+        --accent: #4aa3e0;
+        --accent-hover: #6bb4e6;
+        --on-accent: #0b1c28;
+        --border: #3d3c3b;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        --focus: #4aa3e0;
+      }
+    }
+
+    body.theme-default {
+      --bg: #f3f2f1;
+      --card: #ffffff;
+      --text: #201f1e;
+      --muted: #605e5c;
+      --accent: #0B5CAB;
+      --accent-hover: #094a8a;
+      --on-accent: #ffffff;
+      --border: #e1dfdd;
+      --shadow: 0 8px 24px rgba(16, 22, 38, 0.08);
+      --focus: #0B5CAB;
+    }
+
+    body.theme-dark {
+      --bg: #1b1a19;
+      --card: #292827;
+      --text: #f3f2f1;
+      --muted: #c8c6c4;
+      --accent: #4aa3e0;
+      --accent-hover: #6bb4e6;
+      --on-accent: #0b1c28;
+      --border: #3d3c3b;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --focus: #4aa3e0;
+    }
+
+    body.theme-contrast {
+      --bg: #000000;
+      --card: #000000;
+      --text: #ffffff;
+      --muted: #ffffff;
+      --accent: #ffff00;
+      --accent-hover: #ffff66;
+      --on-accent: #000000;
+      --border: #ffffff;
+      --shadow: none;
+      --focus: #ffff00;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 32px 28px 24px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: #0B5CAB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.theme-dark .logo,
+    body.theme-contrast .logo {
+      background: var(--accent);
+    }
+
+    body.theme-dark .logo svg,
+    body.theme-contrast .logo svg {
+      stroke: var(--on-accent);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .company {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .note, .error {
+      margin: 18px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .error {
+      display: none;
+      color: #c4314b;
+    }
+
+    body.theme-dark .error { color: #f28b9c; }
+    body.theme-contrast .error { color: #ffff00; }
+
+    .error.visible { display: block; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="logo" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 22V18C10 11.4 14.9 6 21 6C27.1 6 32 11.4 32 18V22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <rect x="6" y="18" width="9" height="14" rx="3.5" stroke="#fff" stroke-width="3"/>
+          <rect x="27" y="18" width="9" height="14" rx="3.5" stroke="#fff" stroke-width="3"/>
+          <path d="M36 24L36 30.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="36" cy="33" r="2.2" fill="#fff"/>
+        </svg>
+      </div>
+      <h1>ثبت درخواست IT و HSE</h1>
+      <p class="company">Mashhad Milk Powder</p>
+      <p class="lead">برای ثبت یا پیگیری درخواست، پورتال ServiceDesk در مرورگر پیش‌فرض شما باز می‌شود.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="btn-portal" href="https://servicenow.danonemulti.net/ESM.do?type=portal" target="_blank" rel="noopener noreferrer">ورود به پورتال درخواست‌ها</a>
+        <a class="btn btn-secondary" id="btn-it" href="https://servicenow.danonemulti.net/ESM.do?type=portal" target="_blank" rel="noopener noreferrer">میز خدمت IT</a>
+        <a class="btn btn-secondary" id="btn-hse" href="https://servicenow.danonemulti.net/ESM.do?type=portal" target="_blank" rel="noopener noreferrer">درخواست HSE</a>
+      </div>
+      <p class="note">پورتال داخل تب Teams باز نمی‌شود؛ این محدودیت خود ServiceDesk Plus است.</p>
+      <p class="error" id="open-error" role="alert">باز شدن مرورگر مسدود شد. از لینک بالا با دکمه راست‌کلیک و «Open in new tab» استفاده کنید.</p>
+    </section>
+  </main>
+
+  <script>
+    // ---- Configurable URLs (edit these if IT / HSE get their own addresses) ----
+    var CONFIG = {
+      portalUrl: "https://servicenow.danonemulti.net/ESM.do?type=portal",
+      itHelpdeskUrl: "https://servicenow.danonemulti.net/ESM.do?type=portal",
+      hseRequestUrl: "https://servicenow.danonemulti.net/ESM.do?type=portal"
+    };
+
+    function applyTheme(theme) {
+      document.body.classList.remove("theme-default", "theme-dark", "theme-contrast");
+      if (theme === "dark") {
+        document.body.classList.add("theme-dark");
+      } else if (theme === "contrast") {
+        document.body.classList.add("theme-contrast");
+      } else if (theme === "default" || theme === "light") {
+        document.body.classList.add("theme-default");
+      }
+    }
+
+    function tryInitTeams() {
+      var teams = window.microsoftTeams;
+      if (!teams || !teams.app || tryInitTeams.done) return;
+      tryInitTeams.done = true;
+      teams.app.initialize().then(function () {
+        return teams.app.getContext();
+      }).then(function (context) {
+        if (context && context.app && context.app.theme) {
+          applyTheme(context.app.theme);
+        }
+        if (teams.app.registerOnThemeChangeHandler) {
+          teams.app.registerOnThemeChangeHandler(applyTheme);
+        }
+      }).catch(function () {
+        // Keep prefers-color-scheme fallback
+      });
+    }
+
+    function openExternal(url) {
+      // window.open is what Teams desktop/web uses to launch the default browser
+      // for external https URLs. Do not navigate this iframe to ServiceDesk.
+      var popup = window.open(url, "_blank");
+      if (!popup) {
+        var err = document.getElementById("open-error");
+        if (err) err.classList.add("visible");
+        return false;
+      }
+      try { popup.opener = null; } catch (e) {}
+      return true;
+    }
+
+    function bind(id, url) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("href", url);
+      el.addEventListener("click", function (event) {
+        event.preventDefault();
+        openExternal(url);
+      });
+    }
+
+    bind("btn-portal", CONFIG.portalUrl);
+    bind("btn-it", CONFIG.itHelpdeskUrl);
+    bind("btn-hse", CONFIG.hseRequestUrl);
+
+    if (document.readyState === "complete") {
+      tryInitTeams();
+    } else {
+      window.addEventListener("load", tryInitTeams);
+    }
+  </script>
+  <!-- Optional Teams JS SDK (theme only). If the CDN is blocked, the page still works. -->
+  <script
+    src="https://res.cdn.office.net/teams-js/2.59.0/js/MicrosoftTeams.min.js"
+    integrity="sha384-uF/e/QuPrfS8PQH8Tn/GHTrmwnGuEB7wAGqVCVj8Y39Fgwsz86rr5w4sZ1EN1ewZ"
+    crossorigin="anonymous"
+    onload="tryInitTeams()"
+    onerror=""></script>
+</body>
+</html>
